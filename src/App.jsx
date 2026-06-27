@@ -1,0 +1,27 @@
+import { Routes, Route } from 'react-router-dom'
+import Layout from './components/Layout.jsx'
+import Home from './pages/Home.jsx'
+import About from './pages/About.jsx'
+import Menu from './pages/Menu.jsx'
+import Faqs from './pages/Faqs.jsx'
+import Articles from './pages/Articles.jsx'
+import Contact from './pages/Contact.jsx'
+import OrderMenu from './pages/OrderMenu.jsx'
+import NotFound from './pages/NotFound.jsx'
+
+export default function App() {
+  return (
+    <Routes>
+      <Route element={<Layout />}>
+        <Route path="/" element={<Home />} />
+        <Route path="/about" element={<About />} />
+        <Route path="/menu" element={<Menu />} />
+        <Route path="/faqs" element={<Faqs />} />
+        <Route path="/articles" element={<Articles />} />
+        <Route path="/contact" element={<Contact />} />
+        <Route path="/order/:slug" element={<OrderMenu />} />
+        <Route path="*" element={<NotFound />} />
+      </Route>
+    </Routes>
+  )
+}

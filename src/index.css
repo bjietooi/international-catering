@@ -1,0 +1,144 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+
+  body {
+    @apply bg-cream text-ink font-sans antialiased;
+    font-feature-settings: 'kern', 'liga', 'calt';
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-serif;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: rgba(142, 36, 32, 0.16);
+    color: #161410;
+  }
+
+  /* Custom scrollbar (desktop) */
+  @media (min-width: 1024px) {
+    ::-webkit-scrollbar {
+      width: 11px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f5efe3;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbb6b2;
+      border-radius: 999px;
+      border: 3px solid #f5efe3;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #8e2420;
+    }
+  }
+}
+
+@layer components {
+  /* ---- Buttons ---- */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3.5 text-[0.82rem] font-medium uppercase tracking-[0.16em] transition-all duration-300 ease-out-expo;
+  }
+  .btn-primary {
+    @apply btn bg-brand text-cream shadow-brand hover:bg-brand-dark hover:-translate-y-0.5;
+  }
+  .btn-dark {
+    @apply btn bg-ink text-cream hover:bg-charcoal hover:-translate-y-0.5;
+  }
+  .btn-outline {
+    @apply btn border border-ink/25 text-ink hover:border-ink hover:bg-ink hover:text-cream;
+  }
+  .btn-ghost-light {
+    @apply btn border border-cream/40 text-cream hover:bg-cream hover:text-ink;
+  }
+
+  /* ---- Eyebrow label ---- */
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-[0.7rem] font-semibold uppercase tracking-widest text-brand-dark;
+  }
+  .eyebrow::before {
+    content: '';
+    @apply h-px w-8 bg-brand;
+  }
+  .eyebrow-center::before {
+    @apply hidden;
+  }
+
+  /* ---- Cards ---- */
+  .card {
+    @apply rounded-2xl bg-white shadow-soft transition-all duration-500 ease-out-expo;
+  }
+
+  /* ---- Animated underline link ---- */
+  .link-underline {
+    @apply relative;
+  }
+  .link-underline::after {
+    content: '';
+    @apply absolute left-0 -bottom-0.5 h-px w-0 bg-current transition-all duration-300 ease-out;
+  }
+  .link-underline:hover::after {
+    @apply w-full;
+  }
+
+  /* ---- Thin decorative rule ---- */
+  .hairline {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-ink/15 to-transparent;
+  }
+}
+
+@layer utilities {
+  .text-shadow-soft {
+    text-shadow: 0 2px 30px rgba(0, 0, 0, 0.35);
+  }
+  .bg-grain {
+    background-image: theme('backgroundImage.grain');
+  }
+
+  /* ---- Scroll reveal (driven by Reveal.jsx) ---- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+}
