@@ -96,7 +96,7 @@ export const heroSlides = [
 export const stats = [
   { value: 25, suffix: '+', label: 'Years of Hospitality' },
   { value: 10000, suffix: '+', label: 'Events Catered', compact: true },
-  { value: 27, suffix: '', label: 'Curated Menus' },
+  { value: 28, suffix: '', label: 'Curated Menus' },
   { value: 100, suffix: '%', label: 'Halal Certified' },
 ]
 
@@ -181,7 +181,41 @@ export const services = [
 // =============================================================
 //  MENUS
 // =============================================================
+// ---- Limited-time offer: National Day celebration menu ----
+// `lto: true` pins it to the front of the category nav and gives the pill its
+// waving-flag treatment. Also featured on the /national-day landing page.
+// Price is a placeholder — confirm before launch.
+export const ltoNationalDay = {
+  slug: 'lto-national-day',
+  name: 'LTO - National Day',
+  heading: 'National Day Celebration Menu',
+  lto: true,
+  count: 1,
+  priceFrom: 'From $28.80 / pax',
+  pax: 'Min. 30 pax',
+  tagline: 'Limited time · SG61 special',
+  description:
+    'A one-menu salute to the nation — ten celebratory courses from Imperial Peking Duck crepes to premium Nyonya kueh. Halal-certified, cooked the same day and delivered ready to serve at offices, community events and every August gathering in between.',
+  image: images.tray,
+  sampleMenu: {
+    title: 'National Day Menu — what’s included',
+    sections: [
+      { group: 'Canapé', items: ['Imperial Peking Duck Crepe with Hoisin Glaze'] },
+      { group: 'Rice', items: ['Wholegrain Yang Chow Fried Rice'] },
+      { group: 'Noodle', items: ['Braised Ee Fu Noodles with Mushroom'] },
+      { group: 'Poultry', items: ['Signature Chicken Rendang'] },
+      { group: 'Fish', items: ['Signature Golden Fragrant Fish Fillet'] },
+      { group: 'Seafood', items: ['Stir-Fried Sea Cucumber with Mushroom and Pacific Clam'] },
+      { group: 'Beancurd', items: ['Medallion Egg Beancurd with Chilli Crab Sauce'] },
+      { group: 'Side Dish', items: ['Crispy Platter (Potato Samosa, Spring Roll, 5-Spice Chicken Roll)'] },
+      { group: 'Vegetable', items: ['Italian Ratatouille Vegetables with Herb'] },
+      { group: 'Dessert', items: ['Premium Nyonya Kueh'] },
+    ],
+  },
+}
+
 export const menuCategories = [
+  ltoNationalDay,
   {
     slug: 'deluxe-buffet',
     name: 'Deluxe Buffet',

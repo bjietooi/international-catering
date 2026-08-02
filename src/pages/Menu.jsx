@@ -5,12 +5,15 @@ import Button from '../components/Button.jsx'
 import Icon from '../components/Icon.jsx'
 import Img from '../components/Img.jsx'
 import CTASection from '../components/CTASection.jsx'
+import SgFlag from '../components/SgFlag.jsx'
 import { images, menuCategories, certifications } from '../data/content.js'
 
 // Background tones rotate for vertical rhythm, mirroring Home.jsx.
 const toneCycle = ['cream', 'linen', 'white']
 
 export default function Menu() {
+  // Limited-time offers always lead, wherever they sit in the data.
+  const cats = [...menuCategories].sort((a, b) => (b.lto ? 1 : 0) - (a.lto ? 1 : 0))
   return (
     <>
       {/* ============== PAGE HERO ============== */}
@@ -25,7 +28,7 @@ export default function Menu() {
       {/* ============== INTRO + STICKY CATEGORY NAV ============== */}
       <Section tone="cream" className="!pb-12 lg:!pb-14">
         <Reveal className="mx-auto max-w-3xl text-center">
-          <span className="eyebrow eyebrow-center">Twenty-seven curated menus</span>
+          <span className="eyebrow eyebrow-center">Twenty-eight curated menus</span>
           <p className="mt-5 text-lg leading-relaxed text-muted">
             From our signature Deluxe Buffet to delicate canapés and traditional kuih, choose a
             starting point below — then we’ll shape it around your occasion. Jump straight to a
@@ -37,25 +40,42 @@ export default function Menu() {
         <div className="sticky top-20 z-30 mt-10 -mx-5 px-5 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
           <Reveal className="rounded-full border border-ink/10 bg-cream/85 p-2 shadow-soft backdrop-blur-md">
             <div className="flex flex-wrap items-center justify-center gap-2">
-              {menuCategories.map((cat) => (
-                <a
-                  key={cat.slug}
-                  href={`#${cat.slug}`}
-                  className="inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white/70 px-4 py-2 text-[0.78rem] font-medium text-ink transition-all duration-300 ease-out-expo hover:-translate-y-0.5 hover:border-brand hover:bg-brand/10 hover:text-brand-dark"
-                >
-                  {cat.name}
-                  <span className="text-[0.66rem] font-semibold uppercase tracking-widest text-brand-dark/70">
-                    {cat.count}
-                  </span>
-                </a>
-              ))}
+              {cats.map((cat) =>
+                cat.lto ? (
+                  /* Limited-time pill — waving SG flag background, always first. */
+                  <a
+                    key={cat.slug}
+                    href={`#${cat.slug}`}
+                    className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full py-2 pl-12 pr-5 text-[0.78rem] font-bold text-white shadow-brand ring-1 ring-brand-dark/40 transition-all duration-300 ease-out-expo hover:-translate-y-0.5 hover:scale-[1.03] hover:brightness-110"
+                  >
+                    <SgFlag variant="wide" className="absolute inset-0" />
+                    <span className="relative uppercase tracking-wide drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]">
+                      {cat.name}
+                    </span>
+                    <span className="relative rounded-full bg-white px-1.5 py-px text-[0.62rem] font-bold text-brand-dark shadow-sm">
+                      {cat.count}
+                    </span>
+                  </a>
+                ) : (
+                  <a
+                    key={cat.slug}
+                    href={`#${cat.slug}`}
+                    className="inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white/70 px-4 py-2 text-[0.78rem] font-medium text-ink transition-all duration-300 ease-out-expo hover:-translate-y-0.5 hover:border-brand hover:bg-brand/10 hover:text-brand-dark"
+                  >
+                    {cat.name}
+                    <span className="text-[0.66rem] font-semibold uppercase tracking-widest text-brand-dark/70">
+                      {cat.count}
+                    </span>
+                  </a>
+                ),
+              )}
             </div>
           </Reveal>
         </div>
       </Section>
 
       {/* ============== DETAILED CATEGORY SECTIONS ============== */}
-      {menuCategories.map((cat, i) => {
+      {cats.map((cat, i) => {
         const tone = toneCycle[i % toneCycle.length]
         const imageRight = i % 2 === 1
         return (
@@ -75,6 +95,11 @@ export default function Menu() {
                   <span className="absolute left-5 top-5 rounded-full bg-cream/90 px-3.5 py-1.5 text-[0.66rem] font-semibold uppercase tracking-widest text-ink backdrop-blur">
                     {cat.count} {cat.count === 1 ? 'menu' : 'menus'}
                   </span>
+                  {cat.lto && (
+                    <span className="absolute right-5 top-5 h-9 w-14 overflow-hidden rounded-md shadow-lift ring-1 ring-white/60">
+                      <SgFlag variant="flag" className="absolute inset-0" />
+                    </span>
+                  )}
                 </div>
                 {/* Floating price card */}
                 <div className="absolute -bottom-6 left-5 flex items-center gap-4 rounded-2xl bg-ink px-6 py-4 text-cream shadow-lift sm:-left-6">
@@ -97,11 +122,16 @@ export default function Menu() {
                     {cat.tagline}
                   </span>
                   <h2 className="mt-5 font-serif text-4xl font-semibold leading-[1.05] tracking-tight text-ink sm:text-5xl">
-                    {cat.name}
+                    {cat.heading || cat.name}
                   </h2>
 
                   {/* Detail chips */}
                   <div className="mt-5 flex flex-wrap gap-2.5">
+                    {cat.lto && (
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-brand px-3.5 py-1.5 text-xs font-semibold text-cream shadow-brand">
+                        <Icon name="sparkle" className="h-3.5 w-3.5" /> Limited time only
+                      </span>
+                    )}
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-brand/40 bg-brand/10 px-3.5 py-1.5 text-xs font-semibold text-brand-dark">
                       <Icon name="tag" className="h-3.5 w-3.5" /> {cat.priceFrom}
                     </span>
