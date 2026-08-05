@@ -183,15 +183,15 @@ export const services = [
 // =============================================================
 // ---- Limited-time offer: National Day celebration menu ----
 // `lto: true` pins it to the front of the category nav and gives the pill its
-// waving-flag treatment. Also featured on the /national-day landing page.
-// Price is a placeholder — confirm before launch.
+// flag-medallion treatment. Also featured on the /national-day landing page.
+// Price confirmed at $18.80/pax (2026-08-02).
 export const ltoNationalDay = {
   slug: 'lto-national-day',
   name: 'LTO - National Day',
   heading: 'National Day Celebration Menu',
   lto: true,
   count: 1,
-  priceFrom: 'From $28.80 / pax',
+  priceFrom: 'From $18.80 / pax',
   pax: 'Min. 30 pax',
   tagline: 'Limited time · SG61 special',
   description:
