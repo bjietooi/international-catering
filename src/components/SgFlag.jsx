@@ -31,6 +31,19 @@ const VARIANTS = {
     freqTo: '0.014 0.038',
     scale: [10, 22],
   },
+  // Square proportions for small round medallions (e.g. the LTO pill icon).
+  // The emblem is centred and drawn generously so it survives a circle crop
+  // at ~28px rendered size.
+  badge: {
+    w: 240,
+    h: 240,
+    mid: 120,
+    crescent: { outer: { cx: 86, cy: 62, r: 40 }, cut: { cx: 100, cy: 55, r: 34 } },
+    stars: { cx: 152, cy: 66, ring: 26, size: 10 },
+    freqFrom: '0.02 0.05',
+    freqTo: '0.028 0.06',
+    scale: [4, 9],
+  },
   // Full-bleed background use. Wider viewBox with the emblem kept in the upper
   // left, so pairing it with fit="cover" (which anchors x-min) keeps the crescent
   // and stars on screen even on a tall, narrow phone viewport.
@@ -68,14 +81,17 @@ export default function SgFlag({
   className = '',
   sheen = true,
   flutter = true,
+  wave = true,
 }) {
   const filterId = `sgwave-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`
   // SMIL animations can't be paused from CSS, so gate them on the user's motion preference.
-  const [animate] = useState(
+  const [motionOk] = useState(
     () =>
       typeof window === 'undefined' ||
       !window.matchMedia?.('(prefers-reduced-motion: reduce)').matches,
   )
+  // With wave off we skip the displacement filter entirely — a crisp, still flag.
+  const animate = wave && motionOk
   const v = VARIANTS[variant] || VARIANTS.flag
   const hasPosition = /(^|\s)(absolute|fixed|relative|sticky)(\s|$)/.test(className)
 
@@ -90,7 +106,7 @@ export default function SgFlag({
       aria-hidden="true"
     >
       <svg
-        className={`h-full w-full ${flutter ? 'animate-flutter' : ''}`}
+        className={`h-full w-full ${flutter && wave ? 'animate-flutter' : ''}`}
         viewBox={`0 0 ${v.w} ${v.h}`}
         preserveAspectRatio={FIT[fit] || FIT.stretch}
       >
@@ -139,7 +155,7 @@ export default function SgFlag({
         </defs>
 
         {/* Overscanned panels so the displacement never reveals gaps at the edges. */}
-        <g filter={`url(#${filterId})`}>
+        <g filter={wave ? `url(#${filterId})` : undefined}>
           <rect x="-40" y="-40" width={v.w + 80} height={v.mid + 40} fill={SG_RED} />
           <rect x="-40" y={v.mid} width={v.w + 80} height={v.h - v.mid + 40} fill="#FFFFFF" />
           <circle

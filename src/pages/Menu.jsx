@@ -42,18 +42,30 @@ export default function Menu() {
             <div className="flex flex-wrap items-center justify-center gap-2">
               {cats.map((cat) =>
                 cat.lto ? (
-                  /* Limited-time pill — waving SG flag background, always first. */
+                  /* Limited-time pill, always first: round Singapore-flag medallion on a
+                     brand-red gradient pill. The outer wrapper paints a flowing gradient
+                     stroke and a soft red glow; a glare glides across occasionally. */
                   <a
                     key={cat.slug}
                     href={`#${cat.slug}`}
-                    className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full py-2 pl-12 pr-5 text-[0.78rem] font-bold text-white shadow-brand ring-1 ring-brand-dark/40 transition-all duration-300 ease-out-expo hover:-translate-y-0.5 hover:scale-[1.03] hover:brightness-110"
+                    className="group relative rounded-full bg-[linear-gradient(100deg,#6B1714,#EF3340_28%,#F4B9B1_50%,#EF3340_72%,#6B1714)] bg-[length:220%_100%] p-[1.5px] shadow-[0_0_20px_-4px_rgba(239,51,64,0.65),0_12px_30px_-14px_rgba(107,23,20,0.6)] transition-all duration-300 ease-out-expo animate-border-flow hover:-translate-y-0.5 hover:brightness-110"
                   >
-                    <SgFlag variant="wide" className="absolute inset-0" />
-                    <span className="relative uppercase tracking-wide drop-shadow-[0_1px_2px_rgba(0,0,0,0.5)]">
-                      {cat.name}
-                    </span>
-                    <span className="relative rounded-full bg-white px-1.5 py-px text-[0.62rem] font-bold text-brand-dark shadow-sm">
-                      {cat.count}
+                    <span className="relative flex items-center gap-2.5 overflow-hidden rounded-full bg-gradient-to-b from-brand to-brand-dark py-1 pl-1 pr-4 text-[0.78rem] font-semibold text-white">
+                      <span className="relative h-7 w-7 shrink-0 overflow-hidden rounded-full shadow-sm ring-1 ring-white/50">
+                        <SgFlag
+                          variant="badge"
+                          wave={false}
+                          sheen={false}
+                          flutter={false}
+                          className="absolute inset-0"
+                        />
+                      </span>
+                      <span className="uppercase tracking-wide">{cat.name}</span>
+                      {/* Occasional glare sweep */}
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-y-0 left-0 w-1/3 animate-glint bg-gradient-to-r from-transparent via-white/60 to-transparent"
+                      />
                     </span>
                   </a>
                 ) : (
