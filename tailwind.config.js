@@ -104,6 +104,20 @@ export default {
           '0%': { transform: 'scale(1.16) translate3d(2.2%, 1.6%, 0)' },
           '100%': { transform: 'scale(1.03) translate3d(0, 0, 0)' },
         },
+        // A glare streak that glides across the LTO pill, then rests for the rest
+        // of the cycle — "shiny once in a while" rather than a constant shimmer.
+        glint: {
+          '0%': { transform: 'translateX(-160%) skewX(-18deg)', opacity: '0' },
+          '6%': { opacity: '1' },
+          '38%': { opacity: '1' },
+          '45%': { transform: 'translateX(460%) skewX(-18deg)', opacity: '0' },
+          '100%': { transform: 'translateX(460%) skewX(-18deg)', opacity: '0' },
+        },
+        // Gentle cloth flutter for the SG flag (slight overscale hides the sway at the edges).
+        flutter: {
+          '0%, 100%': { transform: 'rotate(-0.6deg) skewY(-0.35deg) scale(1.06)' },
+          '50%': { transform: 'rotate(0.6deg) skewY(0.35deg) scale(1.06)' },
+        },
       },
       animation: {
         'fade-up': 'fade-up 0.9s cubic-bezier(0.16,1,0.3,1) both',
@@ -113,6 +127,9 @@ export default {
         float: 'float 7s ease-in-out infinite',
         kenburns: 'kenburns 13s ease-in-out infinite alternate',
         kenburns2: 'kenburns2 13s ease-in-out infinite alternate',
+        flutter: 'flutter 5s ease-in-out infinite',
+        glint: 'glint 7s ease-in-out infinite',
+        'border-flow': 'shimmer 4s linear infinite',
       },
     },
   },
