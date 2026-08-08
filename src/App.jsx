@@ -8,13 +8,15 @@ import Articles from './pages/Articles.jsx'
 import Contact from './pages/Contact.jsx'
 import OrderMenu from './pages/OrderMenu.jsx'
 import NationalDay from './pages/NationalDay.jsx'
+import LunarSeventhMonth from './pages/LunarSeventhMonth.jsx'
 import NotFound from './pages/NotFound.jsx'
 
 export default function App() {
   return (
     <Routes>
-      {/* Standalone LTO landing page — no site chrome, single CTA. */}
+      {/* Standalone campaign pages — no site chrome, single CTA each. */}
       <Route path="/national-day" element={<NationalDay />} />
+      <Route path="/lunar-7th-month" element={<LunarSeventhMonth />} />
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />

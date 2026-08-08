@@ -214,6 +214,170 @@ export const ltoNationalDay = {
   },
 }
 
+// ---- Lunar 7th Month buffet menus (campaign page /lunar-7th-month) ----
+// Transcribed verbatim from the client's official PDF ("International Lunar
+// 7th Month Menu"): four choose-1-per-category menus, 兴旺发 series.
+const lunarChargesAB = [
+  'Full buffet setup with disposable wares, serviette & disposal bag',
+  'Buffet delivery charge: $80 ($87.20 w/GST)',
+  'Free delivery for orders above 60 pax',
+]
+const lunarChargesCD = [...lunarChargesAB, 'Mini buffet delivery charge: $50 ($54.50 w/GST)']
+const lunarComplimentary = [
+  'Complimentary steamed fragrant jasmine rice',
+  'Choice of 1 cordial beverage — Fruit Punch, Peach Muscat or Grapefruit Pomelo',
+]
+
+export const lunarMenus = {
+  chinese: '兴旺发',
+  menus: [
+    {
+      key: 'a',
+      name: 'Menu A',
+      courses: 8,
+      setup: 'Buffet setup · min 30 pax',
+      price: '$12.80',
+      priceGst: '$13.95 w/GST',
+      charges: lunarChargesAB,
+      complimentaryTitle: 'Complimentary with every order',
+      complimentary: lunarComplimentary,
+      categories: [
+        { name: 'Rice', options: ['Thai Pineapple Fried Rice', 'Yong Chow Fried Rice', 'Buttered Rice with Corn', 'Oriental Fried Rice'] },
+        { name: 'Noodle', options: ['Fried Mee Siam Dry', 'Braised Ee Fu Noodle', 'Fried HK Noodle', 'Sin Chow Bee Hoon'] },
+        { name: 'Chicken', options: ['Curry Chicken with Potatoes', 'Crispy Roasted Chicken', 'Chicken Cutlet with Thai Sauce', 'Black Pepper Chicken'] },
+        { name: 'Fish', options: ['Sweet & Sour Fish Fillet', 'Crispy Fish Fillet with Mango Salsa', 'Oat Cereal Fish Fillet', 'Creamy Butter Fish Fillet'] },
+        { name: 'Vegetable', options: ['Nyonya Chap Chye', 'Stir Fry Seasonal Greens', 'Lo Han Vegetables', 'Stir Fry Cauliflower with Carrot'] },
+        { name: 'Beancurd', options: ['Braised Beancurd with Veggies', 'Golden Beancurd with Thai Dressing', 'Cheese Tofu', 'Cereal Oat Egg Tofu'] },
+        { name: 'Side Dish', options: ['Chicken Seaweed Roll', 'Fried Fish Finger with Tartar Dip', 'Spring Roll', 'Chicken Ngoh Hiang'] },
+        { name: 'Dessert', options: ['Honey Sea Coconut with Lemon', 'Cheng Tng (Hot/Cold)', 'Green Bean Soup', 'Chilled Honeydew Sago'] },
+      ],
+    },
+    {
+      key: 'b',
+      name: 'Menu B',
+      courses: 9,
+      setup: 'Buffet setup · min 30 pax',
+      price: '$15.80',
+      priceGst: '$17.22 w/GST',
+      charges: lunarChargesAB,
+      complimentaryTitle: 'Complimentary with every order',
+      complimentary: lunarComplimentary,
+      categories: [
+        { name: 'Rice', options: ['Tomyum Fried Rice', 'Fried Rice with Chinese Sausage', 'Egg Fried Rice with Silver Fish', 'Taro Rice with Dried Shrimp'] },
+        { name: 'Noodle', options: ['Fried Egg Noodle', 'Singapore Style Bee Hoon', 'Fried Hokkien Noodle', 'Mee Goreng'] },
+        { name: 'Chicken', options: ['Signature Chicken Rendang', 'Hong Kong Roasted Chicken', 'Teriyaki Glazed Chicken', 'Chicken Cutlet with Thai Sauce'] },
+        { name: 'Fish', options: ['Sweet & Sour Fish Fillet', 'Crispy Fish Fillet with Mango Salsa', 'Oat Cereal Fish Fillet', 'Breaded Fish Fillet with Orange Sauce'] },
+        { name: 'Vegetable', options: ['Nyonya Chap Chye', 'Curry Vegetables', 'Wok Fried Celery with Mushroom', 'Broccoli & Cauliflower Medley'] },
+        { name: 'Beancurd', options: ['Braised Beancurd with Veggies', 'Medallion Beancurd with Chili Crab Sauce', 'Salt & Pepper Style Beancurd', 'Beancurd with Mushroom'] },
+        { name: 'Side Dish', options: ['Chicken Wanton', 'Fried Fish Finger with Tartar Dip', 'Steamed Chicken Siew Mai', 'Supreme Sotong Ball'] },
+        { name: 'Prawn', options: ['Thai Style Prawn', 'Prawn with Black Pepper', 'Butter Garlic Prawn', 'Cereal Oat Prawn'] },
+        { name: 'Dessert', options: ['Honey Sea Coconut with Lemon', 'Grass Jelly with Longan', 'Red Bean with Lotus Seed', 'Watermelon & Honeydew Sago'] },
+      ],
+    },
+    {
+      key: 'c',
+      name: 'Menu C',
+      courses: 10,
+      setup: 'Mini buffet 10–20 pax · buffet setup 30 pax',
+      price: '$18.80',
+      priceGst: '$20.49 w/GST',
+      charges: lunarChargesCD,
+      complimentaryTitle: 'Exclusive for buffet with setup only',
+      complimentary: lunarComplimentary,
+      categories: [
+        { name: 'Rice', options: ['Olive Fried Rice with Cashew Nuts & Raisins', 'Seafood Fried Rice', 'Oriental Fried Rice with Silver Fish', 'Olive Fried Rice with Chicken Ham'] },
+        { name: 'Noodle', options: ['Wok Fried Kway Teow', 'Seafood Fried Noodle', 'Oriental Fried Bee Hoon', 'Dry Laksa with Shrimp & Taupok'] },
+        { name: 'Chicken', options: ['Hong Kong Roasted Chicken', 'Chicken with Dried Chili and Almond Flakes', 'Prawn Paste Fried Chicken', 'Chicken with Mango Salsa'] },
+        { name: 'Fish', options: ['Sweet & Sour Snapper Fillet with Lychee', 'Miso Teriyaki Snapper Fillet', 'Flossy Butter Snapper Fillet', 'Nyonya Style Assam Snapper Fillet'] },
+        { name: 'Vegetable', options: ['Nyonya Chap Chye', 'Asparagus with Mushroom', 'Celery with Mushroom', 'Broccoli & Squash Medley'] },
+        { name: 'Beancurd', options: ['Braised Beancurd with Assorted Vegetables', 'Medallion Beancurd with Chili Crab Sauce', 'Cereal Oat Cream Beancurd', 'Seafood Tofu with Cheese Sauce'] },
+        { name: 'Side Dish', options: ['Chicken Ngoh Hiang', 'Fish Finger with Tartar Sauce', 'Steamed Chicken Siew Mai', 'Pan Fried Gyoza'] },
+        { name: 'Prawn', options: ['Honey Glazed Prawn', 'Prawn with Black Pepper', 'Salted Egg Prawn with Curry Leaf', 'Prawn with Shrimp Lemon'] },
+        { name: 'Meat', options: ['Mutton & Chicken Satay', 'Braised Duck with Dang Gui', 'Mini Chicken Kebab Skewer', 'Fragrant Roasted Duck'] },
+        { name: 'Dessert', options: ['Pulut Hitam', 'Cheng Tng (Hot/Cold)', 'Yam Paste with Gingko Nuts', 'Watermelon & Honeydew Sago'] },
+      ],
+    },
+    {
+      key: 'd',
+      name: 'Menu D',
+      courses: 10,
+      setup: 'Mini buffet 10–20 pax · buffet setup 30 pax',
+      price: '$21.80',
+      priceGst: '$23.76 w/GST',
+      charges: lunarChargesCD,
+      complimentaryTitle: 'Exclusive for buffet with setup only',
+      complimentary: lunarComplimentary,
+      categories: [
+        { name: 'Rice', options: ['Shanghai Fried Rice', 'Egg Fried Rice with Crabmeat', 'Seafood Fried Rice topped with Tobiko', 'Garlic Fried Rice with Scallop'] },
+        { name: 'Noodle', options: ['International Fried Noodle', 'Seafood Tom Yum Bee Hoon', 'Seafood Fried Mee Siam', 'Wok Fried Mee Tai Mak'] },
+        { name: 'Chicken', options: ['Hong Kong Roasted Chicken', 'Teriyaki Glazed Chicken', 'Chicken with Sesame Oil', 'Fragrant Chicken with Thai Basil'] },
+        { name: 'Fish', options: ['Sweet & Sour Seabass Fillet with Lychee', 'Salmon Fillet with Mango Salsa', 'HK Style Steamed Seabass Fillet', 'Salmon Fillet with Miso Teriyaki'] },
+        { name: 'Vegetable', options: ['Braised Nyonya Chap Chye', 'Jade Vegetables with Oyster Sauce', 'Asparagus with Mushroom', 'Zucchini & Butternut Squash'] },
+        { name: 'Beancurd', options: ['Braised Beancurd with Veggies', 'Medallion Beancurd with Chili Crab Sauce', 'Beancurd with Crabmeat Sauce', 'Braised Beancurd with Assorted Mushroom'] },
+        { name: 'Side Dish', options: ['Scallop Yam Basket', 'Chicken Ngoh Hiang', 'Lychee Shrimp Croquette', 'Steamed Chicken Siew Mai', 'Har Gao (Prawn Dumpling)'] },
+        { name: 'Prawn', options: ['Signature Prawn with Chili Crab Sauce', 'Prawn with Kam Heong Style', 'Thai Style Baked King Prawn', 'Cereal Oat Prawn with Curry Leaf'] },
+        { name: 'Meat', options: ['Mutton Rendang', 'Braised Duck with Sea Cucumber', 'Yakitori Chicken with Bell Pepper', 'Crispy Roasted Duck'] },
+        { name: 'Dessert', options: ['Bobo Cha Cha', 'Cheng Tng (Hot/Cold)', 'Yam Paste w/Gingko Nuts', 'Almond Cream with Hasima & Gingko Nuts'] },
+      ],
+    },
+  ],
+}
+
+// ---- Lunar 7th Month side orders (campaign page /lunar-7th-month) ----
+// Seasonal add-ons ordered alongside any menu, priced per bird / per kg.
+// Dishes, prices and photos come from the client's official PDF
+// ("Lunar 7th Month Menu Add Ons"). GST figures are as printed there.
+export const lunarSideOrders = {
+  title: 'Lunar 7th Month Side Orders',
+  groups: [
+    {
+      key: 'chicken',
+      name: 'Chicken',
+      unitPrice: '$28.00 per bird',
+      unitPriceGst: '$30.52 w/GST',
+      image: '/assets/images/lunar7/chicken.jpg',
+      dishes: [{ name: 'Roasted Chicken' }, { name: 'Sesame Garlic Chicken' }],
+    },
+    {
+      key: 'duck',
+      name: 'Duck',
+      unitPrice: 'From $32.00 per bird',
+      unitPriceGst: 'from $34.88 w/GST',
+      image: '/assets/images/lunar7/duck.jpg',
+      dishes: [
+        { name: 'Roasted Duck', price: '$32.00 · $34.88 w/GST' },
+        { name: 'Pi Pa Duck', price: '$35.00 · $38.15 w/GST' },
+        { name: 'Braised Duck with Sea Cucumber', price: '$38.00 · $41.42 w/GST' },
+      ],
+    },
+    {
+      key: 'prawn',
+      name: 'Big Prawn',
+      unitPrice: '$40.00 per kg',
+      unitPriceGst: '$43.60 w/GST',
+      image: '/assets/images/lunar7/prawn.jpg',
+      dishes: [
+        { name: 'Prawn with Signature Chilli Crab Sauce' },
+        { name: 'Flossy Butter Prawn' },
+        { name: 'Fragrant Black Pepper Prawn' },
+        { name: 'Wok-fried Prawn with Soy Garlic' },
+      ],
+    },
+    {
+      key: 'fish',
+      name: 'Fish',
+      unitPrice: '$38.00',
+      unitPriceGst: '$41.42 w/GST',
+      image: '/assets/images/lunar7/fish.jpg',
+      dishes: [
+        { name: 'Fried Grouper Fish with Ginger' },
+        { name: 'Fried Seabass Fish with Premium Soy Sauce' },
+        { name: 'Sweet & Sour Seabass Fish with Lychee' },
+      ],
+    },
+  ],
+}
+
 export const menuCategories = [
   ltoNationalDay,
   {
