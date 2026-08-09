@@ -59,41 +59,64 @@ export default function LunarSeventhMonth() {
       <ScrollToTop />
 
       {/* ============== HERO ============== */}
-      {/* Ink hero with a warm burgundy glow and a soft "full moon" disc — the
-          seventh month's own imagery, kept restrained. Content sits centered. */}
-      <header className="relative isolate flex min-h-[36rem] flex-col overflow-hidden bg-ink text-cream lg:min-h-[42rem]">
+      {/* Festive poster hero: the client's moonlit lantern-river artwork as the
+          full-bleed background, with 中元节 poster typography over it. The ink
+          base + CSS moon underneath double as a graceful fallback if the
+          artwork file is ever missing (a CSS background simply doesn't paint). */}
+      <header className="relative isolate flex min-h-[38rem] flex-col overflow-hidden bg-ink text-cream lg:min-h-[44rem]">
+        {/* Fallback backdrop (visible only if the artwork fails to load) */}
         <div className="absolute inset-0 bg-[radial-gradient(85%_65%_at_50%_110%,rgba(142,36,32,0.42),transparent_65%)]" />
-        {/* Moon: a blurred halo behind a faint crisp disc, drifting slowly. */}
-        <div className="absolute right-[6%] top-[10%] h-72 w-72 animate-float rounded-full bg-cream/[0.07] blur-2xl" />
-        <div className="absolute right-[11%] top-[16%] h-44 w-44 animate-float rounded-full bg-gradient-to-br from-cream/25 to-cream/5" />
-        <div className="absolute inset-0 bg-grain opacity-[0.18]" />
+        <div className="absolute right-[11%] top-[16%] h-44 w-44 rounded-full bg-gradient-to-br from-cream/25 to-cream/5" />
+
+        {/* The artwork */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-cover bg-[center_30%] animate-kenburns motion-reduce:animate-none"
+          style={{ backgroundImage: "url('/assets/images/lunar7/hero-bg.jpg')" }}
+        />
+
+        {/* Legibility: anchor the top bar and foot, and set a soft ink plate
+            behind the centered type while leaving the artwork's edges bright. */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(22,20,16,0.66)_0%,rgba(22,20,16,0.12)_26%,rgba(22,20,16,0.12)_62%,rgba(22,20,16,0.82)_100%)]"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[radial-gradient(56%_58%_at_50%_52%,rgba(22,20,16,0.52)_0%,rgba(22,20,16,0.30)_55%,transparent_85%)]"
+        />
+        <div aria-hidden="true" className="absolute inset-0 bg-grain opacity-[0.12]" />
         <div className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-brand-line" />
 
         {/* Minimal top bar — logo only, so the page keeps a single call to action. */}
         <div className="container relative flex items-center justify-between pt-7">
           <Logo light />
-          <span className="hidden whitespace-nowrap text-[0.68rem] font-semibold uppercase tracking-widest text-cream/70 sm:inline">
-            农历七月 · Lunar 7th Month
+          <span className="hidden whitespace-nowrap text-[0.68rem] font-semibold uppercase tracking-widest text-cream/80 sm:inline">
+            中元节 · Lunar 7th Month
           </span>
         </div>
 
         <div className="container relative flex flex-1 items-center justify-center py-16 sm:py-20">
           <div className="mx-auto max-w-3xl animate-fade-up text-center">
-            <span className="eyebrow eyebrow-center text-brand-light">
-              Lunar 7th Month · Buffets & side orders
+            {/* Red festival seal, as on the poster */}
+            <span className="inline-block -rotate-2 rounded-lg border border-[#F3DFA0]/60 bg-brand-dark/90 px-3.5 py-1.5 font-serif text-sm font-semibold tracking-[0.3em] text-[#F7E7B4] shadow-lift [font-family:'Songti_SC','Noto_Serif_SC','SimSun',serif]">
+              中元节
             </span>
-            <h1 className="mt-5 font-serif text-5xl font-semibold leading-[1.02] tracking-tight text-shadow-soft sm:text-6xl lg:text-7xl">
-              A season of remembrance,
-              <br />
-              a table of abundance.
+
+            {/* Gilded headline */}
+            <h1
+              className="mt-6 bg-[linear-gradient(180deg,#FDF3D3_0%,#F5E3A6_38%,#DDB268_62%,#B9853B_88%)] bg-clip-text font-serif text-6xl font-bold leading-[1.05] tracking-[0.06em] text-transparent drop-shadow-[0_3px_14px_rgba(0,0,0,0.55)] sm:text-7xl lg:text-8xl [font-family:'Songti_SC','Noto_Serif_SC','SimSun',serif]"
+            >
+              农历七月
             </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-cream/85">
-              Through the seventh lunar month, our chefs lay four seasonal buffet menus — eight to
-              ten courses from $12.80 per pax — beside whole roasted birds, big prawns and whole
-              fish served the traditional way. Auspicious dinners, getai nights, community
-              gatherings: choose your menu, add what the table calls for, all halal-certified and
-              delivered ready to serve.
+
+            <p className="mt-6 font-serif text-xl font-semibold tracking-[0.2em] text-[#F5E3A6] text-shadow-soft sm:text-2xl [font-family:'Songti_SC','Noto_Serif_SC','SimSun',serif]">
+              中元普渡 · 慈悲济度
             </p>
+            <p className="mt-3 text-[0.72rem] font-semibold uppercase tracking-[0.3em] text-cream/90 text-shadow-soft sm:text-[0.78rem]">
+              Lunar Seventh Month · Mercy and Blessings for All
+            </p>
+
             <div className="mt-9">
               <Button to={CTA.to} variant="primary" arrow>
                 {CTA.label}
@@ -101,7 +124,7 @@ export default function LunarSeventhMonth() {
             </div>
             <ul className="mt-9 flex flex-wrap justify-center gap-x-7 gap-y-2.5">
               {reassurance.map((r) => (
-                <li key={r} className="flex items-center gap-2 text-sm text-cream/75">
+                <li key={r} className="flex items-center gap-2 text-sm text-cream/85 text-shadow-soft">
                   <Icon name="check" className="h-4 w-4 text-brand-light" /> {r}
                 </li>
               ))}
